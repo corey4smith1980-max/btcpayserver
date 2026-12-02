@@ -47,7 +47,7 @@
                             <span asp-validation-for="EnableRegistration" class="text-danger"></span>
                             <div class="info-note mt-2 text-warning" role="alert">
                                 <vc:icon symbol="warning" />
-                                <span text-translate="true">Caution: Enabling public user registration means anyone can register to your server and may expose your BTCPay Server instance to potential security risks from unknown users.</span>
+                                <span text-translate="true">Caution: Enabling public user registration means anyone can register to your server and may expose your VastMind Pay instance to potential security risks from unknown users.</span>
                             </div>
                             <div class="subsettings">
                                 <div class="d-flex my-3">
@@ -94,14 +94,14 @@
                                         <span asp-validation-for="EnableNonAdminCreateUserApi" class="text-danger"></span>
                                         <div class="info-note mt-2 text-warning" role="alert">
                                             <vc:icon symbol="warning" />
-                                            <span text-translate="true">Caution: Allowing non-admins to have access to API endpoints may expose your BTCPay Server instance to potential security risks from unknown users.</span>
+                                            <span text-translate="true">Caution: Allowing non-admins to have access to API endpoints may expose your VastMind Pay instance to potential security risks from unknown users.</span>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="form-group">
                                     <label class="form-label" asp-for="RegisterPageRedirect"></label>
                                     <input class="form-control" asp-for="RegisterPageRedirect" />
-                                    <span class="text-muted" text-translate="true">BTCPay Server Registration will redirect to a custom registration page</span>
+                                    <span class="text-muted" text-translate="true">VastMind Pay Registration will redirect to a custom registration page</span>
                                 </div>
                             </div>
                         </div>
@@ -279,6 +279,28 @@
                     </div>
                 }
 
+                </div>
+                <h3 class="settings-section__heading" text-translate="true">VastMind fee</h3>
+                <div class="settings-section">
+                    <p class="text-secondary" text-translate="true">Added to every standard invoice and shown to the payer as its own line, separate from the blockchain network fee. Leave both amounts at 0 until a rate is set. A fixed amount uses the invoice currency unless a currency code is set.</p>
+                    <div class="form-group">
+                        <label asp-for="OrganizationFeePercent" class="form-label"></label>
+                        <div class="input-group">
+                            <input asp-for="OrganizationFeePercent" inputmode="decimal" class="form-control" />
+                            <span class="input-group-text">%</span>
+                        </div>
+                        <span asp-validation-for="OrganizationFeePercent" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="OrganizationFeeFixed" class="form-label"></label>
+                        <input asp-for="OrganizationFeeFixed" inputmode="decimal" class="form-control" />
+                        <span asp-validation-for="OrganizationFeeFixed" class="text-danger"></span>
+                    </div>
+                    <div class="form-group mb-0">
+                        <label asp-for="OrganizationFeeCurrency" class="form-label"></label>
+                        <input asp-for="OrganizationFeeCurrency" class="form-control" placeholder="USD" />
+                        <span asp-validation-for="OrganizationFeeCurrency" class="text-danger"></span>
+                    </div>
                 </div>
                 <h3 class="settings-section__heading" text-translate="true">Block Explorers</h3>
                 <div class="settings-section">

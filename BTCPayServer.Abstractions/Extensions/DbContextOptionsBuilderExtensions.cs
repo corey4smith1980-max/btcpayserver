@@ -13,7 +13,7 @@ namespace BTCPayServer.Abstractions.Extensions;
 public static class DbContextOptionsBuilderExtensions
 {
     /// <summary>
-    /// Configures an EF Core context with BTCPay Server's PostgreSQL conventions.
+    /// Configures an EF Core context with VastMind Pay's PostgreSQL conventions.
     /// </summary>
     public static DbContextOptionsBuilder UseBTCPayServerDatabase(
         this DbContextOptionsBuilder builder,

@@ -138,7 +138,7 @@ namespace BTCPayServer.Hosting
             });
             services.AddFido2(options =>
                 {
-                    options.RPName = "BTCPay Server";
+                    options.RPName = "VastMind Pay";
                 })
                 .AddCachedMetadataService()
                 .AddFidoMetadataRepository();
@@ -149,7 +149,7 @@ namespace BTCPayServer.Hosting
                 var httpContext = provider.GetService<IHttpContextAccessor>();
                 return new Fido2Configuration()
                 {
-                    RPName = "BTCPay Server",
+                    RPName = "VastMind Pay",
                     Origins = new[] { $"{httpContext.HttpContext.Request.Scheme}://{httpContext.HttpContext.Request.Host}" }.ToHashSet(),
                     RPID = httpContext.HttpContext.Request.Host.Host
                 };

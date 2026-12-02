@@ -862,7 +862,7 @@ namespace BTCPayServer.Controllers
                 return Redirect(returnUrl);
             }
 
-            // After login, if there is an app on "/", we should redirect to BTCPay explicit home route, and not to the app.
+            // After login, if there is an app on "/", we should redirect to VastMind Pay explicit home route, and not to the app.
             if (PoliciesSettings.RootAppId is not null && PoliciesSettings.RootAppType is not null)
                 return RedirectToAction(nameof(UIHomeController.Home), "UIHome");
 

@@ -94,6 +94,6 @@ public class UIStoresEmailController(
     protected override async Task<(string Subject, string Body)> GetTestMessage(Context ctx)
     {
         var store = await storeRepository.FindStore(ctx.StoreId);
-        return ($"{store?.StoreName}: Email test", "You received it, the BTCPay Server SMTP settings work.");
+        return ($"{store?.StoreName}: Email test", "You received it, the VastMind Pay SMTP settings work.");
     }
 }

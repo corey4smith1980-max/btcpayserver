@@ -40,7 +40,7 @@
                                 <div class="flex-grow-1 d-flex flex-column flex-lg-row align-items-lg-center justify-content-lg-between gap-2 me-2">
                                     <div>
                                         <h3 class="h5 mb-1" text-translate="true">Hardware wallet</h3>
-                                        <p class="mb-0 text-secondary" text-translate="true">Fetch your account key, fingerprint, and key path using BTCPay Server Vault</p>
+                                        <p class="mb-0 text-secondary" text-translate="true">Fetch your account key, fingerprint, and key path using VastMind Pay Vault</p>
                                     </div>
                                     <small class="d-block text-primary mt-2 mt-lg-0" text-translate="true">Recommended</small>
                                 </div>
@@ -85,7 +85,7 @@
                         @if (useHardware)
                         {
                             <div id="HardwareFlowSection" class="mb-4">
-                                <h2 class="h5 mb-2" text-translate="true">Extract from BTCPay Server Vault</h2>
+                                <h2 class="h5 mb-2" text-translate="true">Extract from VastMind Pay Vault</h2>
                                 <p class="text-secondary mb-3" text-translate="true">Use your hardware wallet to auto-fill account key, fingerprint, and key path.</p>
                                 <component type="typeof(BTCPayServer.Blazor.VaultBridge.VaultBridgeUI)"
                                            param-Controller="@(new GetMultisigAccountKeyController

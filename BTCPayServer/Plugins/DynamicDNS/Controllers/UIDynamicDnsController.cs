@@ -125,7 +125,7 @@ public class UIDynamicDnsController(SettingsRepository settingsRepository, IHttp
             return NotFound();
         return View("Confirm",
             new ConfirmModel("Delete dynamic DNS service",
-                $"Deleting the dynamic DNS service for <strong>{WebUtility.HtmlEncode(hostname)}</strong> means your BTCPay Server will stop updating the associated DNS record periodically.", StringLocalizer["Delete"]));
+                $"Deleting the dynamic DNS service for <strong>{WebUtility.HtmlEncode(hostname)}</strong> means your VastMind Pay will stop updating the associated DNS record periodically.", StringLocalizer["Delete"]));
     }
 
     [HttpPost("~/server/services/dynamic-dns/{hostname}/delete")]

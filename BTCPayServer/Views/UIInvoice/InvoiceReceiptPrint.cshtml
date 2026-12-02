@@ -205,8 +205,30 @@
                     }
                     else
                     {
+                        @if (Model.OrganizationFee != 0.0m)
+                        {
+                            <tr class="sums-data invoice-receipt__subtotal">
+                                <td class="key text-nowrap text-secondary" text-translate="true">Subtotal</td>
+                                <td class="val text-end">@DisplayFormatter.Currency(Model.OrganizationFeeSubtotal, Model.Currency, DisplayFormatter.CurrencyFormat.Symbol)</td>
+                            </tr>
+                            <tr class="sums-data invoice-receipt__vastmind-fee">
+                                <td class="key text-nowrap text-secondary">@Model.OrganizationFeeLabel</td>
+                                <td class="val text-end">@DisplayFormatter.Currency(Model.OrganizationFee, Model.Currency, DisplayFormatter.CurrencyFormat.Symbol)</td>
+                            </tr>
+                        }
                         <tr class="sums-data">
                             <td class="key text-nowrap text-secondary" text-translate="true">Total</td>
+                            <td class="val text-end fw-semibold">@DisplayFormatter.Currency(Model.InvoiceAmount, Model.Currency, DisplayFormatter.CurrencyFormat.Symbol)</td>
+                        </tr>
+                    }
+                    @if (hasCart && Model.OrganizationFee != 0.0m)
+                    {
+                        <tr class="sums-data invoice-receipt__vastmind-fee">
+                            <td class="key text-nowrap text-secondary">@Model.OrganizationFeeLabel</td>
+                            <td class="val text-end">@DisplayFormatter.Currency(Model.OrganizationFee, Model.Currency, DisplayFormatter.CurrencyFormat.Symbol)</td>
+                        </tr>
+                        <tr class="sums-data">
+                            <td class="key text-nowrap text-secondary" text-translate="true">Amount due</td>
                             <td class="val text-end fw-semibold">@DisplayFormatter.Currency(Model.InvoiceAmount, Model.Currency, DisplayFormatter.CurrencyFormat.Symbol)</td>
                         </tr>
                     }

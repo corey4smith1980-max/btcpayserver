@@ -16,7 +16,7 @@ public class PluginManagerPlugin : BaseBTCPayServerPlugin
     public const string Area = "PluginManager";
     public override string Identifier => "BTCPayServer.Plugins.PluginManager";
     public override string Name => "Plugin Manager";
-    public override string Description => "Manage BTCPay Server plugins.";
+    public override string Description => "Manage VastMind Pay plugins.";
 
     public override void Execute(IServiceCollection services)
     {

@@ -50,7 +50,7 @@ public class UIMaintenanceController(
         if (command != "soft-restart")
             return NotFound();
 
-        TempData[WellKnownTempData.SuccessMessage] = StringLocalizer["BTCPay will restart momentarily."].Value;
+        TempData[WellKnownTempData.SuccessMessage] = StringLocalizer["VastMind Pay will restart momentarily."].Value;
         logs.PayServer.LogInformation("A soft restart has been requested");
         _ = Task.Delay(3000).ContinueWith((t) => applicationLifetime.StopApplication());
         return RedirectToAction(nameof(Maintenance));

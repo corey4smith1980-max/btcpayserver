@@ -256,7 +256,7 @@ namespace BTCPayServer.Hosting
                                                               $"If you have a phoenixd server: 'type=phoenixd;server=http://phoenixd:9740/;password=phoenixdpassword'" +
                                                               Environment.NewLine +
                                                               $"Error: {error}" + Environment.NewLine +
-                                                              "This service will not be exposed through BTCPay Server");
+                                                              "This service will not be exposed through VastMind Pay");
                             }
                             else
                             {
@@ -646,14 +646,14 @@ namespace BTCPayServer.Hosting
                     new PermissionDisplay("Unrestricted access", "Grants unrestricted access to your account.")),
                 new PolicyDefinition(
                     Policies.CanUseInternalLightningNode,
-                    new PermissionDisplay("Use the internal lightning node", "Allows using the internal BTCPay Server lightning node to create BOLT11 invoices, connect to other nodes, open new channels and pay BOLT11 invoices."),
+                    new PermissionDisplay("Use the internal lightning node", "Allows using the internal VastMind Pay lightning node to create BOLT11 invoices, connect to other nodes, open new channels and pay BOLT11 invoices."),
                     includedPermissions: new[] { Policies.CanCreateLightningInvoiceInternalNode, Policies.CanViewLightningInvoiceInternalNode }),
                 new PolicyDefinition(
                     Policies.CanViewLightningInvoiceInternalNode,
-                    new PermissionDisplay("View invoices from internal lightning node", "Allows using the internal BTCPay Server lightning node to view BOLT11 invoices.")),
+                    new PermissionDisplay("View invoices from internal lightning node", "Allows using the internal VastMind Pay lightning node to view BOLT11 invoices.")),
                 new PolicyDefinition(
                     Policies.CanCreateLightningInvoiceInternalNode,
-                    new PermissionDisplay("Create invoices with internal lightning node", "Allows using the internal BTCPay Server lightning node to create BOLT11 invoices.")),
+                    new PermissionDisplay("Create invoices with internal lightning node", "Allows using the internal VastMind Pay lightning node to create BOLT11 invoices.")),
                 new PolicyDefinition(
                     Policies.CanUseLightningNodeInStore,
                     new PermissionDisplay("Use the lightning nodes associated with your stores", "Allows using the lightning nodes connected to all your stores to create BOLT11 invoices, connect to other nodes, open new channels and pay BOLT11 invoices."),

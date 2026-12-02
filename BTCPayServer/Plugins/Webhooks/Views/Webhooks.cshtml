@@ -7,7 +7,7 @@
 <div class="sticky-header align-items-start">
     <div class="d-flex flex-column gap-1 flex-grow-1">
         <h2 class="mb-0">@ViewData["Title"]</h2>
-        <p class="text-secondary mb-0" text-translate="true">Webhooks allow BTCPay Server to send HTTP events related to your store to another server.</p>
+        <p class="text-secondary mb-0" text-translate="true">Webhooks allow VastMind Pay to send HTTP events related to your store to another server.</p>
     </div>
 	<a id="page-primary" text-translate="true" asp-action="NewWebhook" class="btn btn-primary" role="button" asp-route-storeId="@Context.GetRouteValue("storeId")" permission="@Policies.CanModifyStoreSettings">
         Create Webhook

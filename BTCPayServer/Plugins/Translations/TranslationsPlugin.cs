@@ -17,7 +17,7 @@ public class TranslationsPlugin : BaseBTCPayServerPlugin
     public const string Area = "Translations";
     public override string Identifier => "BTCPayServer.Plugins.Translations";
     public override string Name => "Translations";
-    public override string Description => "Allows you to translate BTCPay Server backend";
+    public override string Description => "Allows you to translate VastMind Pay backend";
 
     public override void Execute(IServiceCollection services)
     {

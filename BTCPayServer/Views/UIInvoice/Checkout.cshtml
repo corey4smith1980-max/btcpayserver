@@ -27,6 +27,8 @@
         ["invoice_id"] = StringLocalizer["Invoice ID"].Value,
         ["order_id"] = StringLocalizer["Order ID"].Value,
         ["total_price"] = StringLocalizer["Total Price"].Value,
+        ["subtotal"] = StringLocalizer["Subtotal"].Value,
+        ["vastmind_fee"] = StringLocalizer["VastMind fee"].Value,
         ["total_fiat"] = StringLocalizer["Total Fiat"].Value,
         ["exchange_rate"] = StringLocalizer["Exchange Rate"].Value,
         ["amount_paid"] = StringLocalizer["Amount Paid"].Value,
@@ -283,9 +285,9 @@
         }
         <footer class="store-footer">
             <a v-if="srvModel.storeSupportUrl" class="mb-4" :href="srvModel.storeSupportUrl" v-t="'contact_us'" id="ContactLink"></a>
-            <a class="store-powered-by" href="https://btcpayserver.org" target="_blank" rel="noreferrer noopener">
+            <span class="store-powered-by">
                 {{$t("powered_by")}} <partial name="_StoreFooterLogo" />
-            </a>
+            </span>
         </footer>
     </div>
     <noscript>
@@ -296,6 +298,17 @@
     </noscript>
 <script type="text/x-template" id="payment-details">
         <dl>
+            <div v-if="srvModel.subtotal && srvModel.subtotal.value > 0 && srvModel.organizationFee && srvModel.organizationFee.value > 0" id="PaymentDetails-Subtotal" class="payment-details__subtotal" key="Subtotal">
+                <dt v-t="'subtotal'"></dt>
+                <dd class="clipboard-button clipboard-button-hover" :data-clipboard="srvModel.subtotal.value" data-clipboard-hover="start">{{srvModel.subtotal.formatted}}</dd>
+            </div>
+            <div v-if="srvModel.organizationFee && srvModel.organizationFee.value > 0" id="PaymentDetails-VastMindFee" class="payment-details__vastmind-fee" key="VastMindFee">
+                <dt>{{ srvModel.organizationFeeLabel || $t('vastmind_fee') }}</dt>
+                <dd class="clipboard-button clipboard-button-hover" :data-clipboard="srvModel.organizationFee.value" data-clipboard-hover="start">
+                    <div>{{srvModel.organizationFee.formatted}}</div>
+                    <div v-if="srvModel.organizationFeeCrypto">{{srvModel.organizationFeeCrypto}} {{srvModel.paymentMethodCurrency}}</div>
+                </dd>
+            </div>
             <div v-if="orderAmount > 0" id="PaymentDetails-TotalPrice" key="TotalPrice">
                 <dt v-t="'total_price'"></dt>
                 <dd class="clipboard-button clipboard-button-hover" :data-clipboard="asNumber(srvModel.orderAmount)" data-clipboard-hover="start">{{srvModel.orderAmount}} {{ srvModel.paymentMethodCurrency }}</dd>

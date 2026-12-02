@@ -107,7 +107,7 @@ retry:
                         {
                             throw new ConfigException(
                                 "This database requires an intermediate upgrade. " +
-                                "Upgrade to BTCPay Server 2.0.x first, then upgrade to this version.");
+                                "Upgrade to VastMind Pay 2.0.x first, then upgrade to this version.");
                         }
                         throw;
                     }

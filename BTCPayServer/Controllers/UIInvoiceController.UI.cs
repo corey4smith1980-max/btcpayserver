@@ -146,6 +146,13 @@ namespace BTCPayServer.Controllers
                 TaxIncluded = invoice.Metadata.TaxIncluded is null
                     ? null
                     : _displayFormatter.Currency(invoice.Metadata.TaxIncluded ?? 0.0m, invoice.Currency),
+                OrganizationFee = invoice.Metadata.OrganizationFee is { Amount: > 0 } orgFee
+                    ? _displayFormatter.Currency(orgFee.Amount, orgFee.Currency ?? invoice.Currency)
+                    : null,
+                OrganizationFeeSubtotal = invoice.Metadata.OrganizationFee is { Amount: > 0 } orgFeeSubtotal
+                    ? _displayFormatter.Currency(orgFeeSubtotal.Subtotal, invoice.Currency)
+                    : null,
+                OrganizationFeeLabel = invoice.Metadata.OrganizationFee?.Label ?? VastMindBranding.FeeLabel,
                 NotificationUrl = invoice.NotificationURL?.AbsoluteUri,
                 RedirectUrl = invoice.RedirectURL?.AbsoluteUri,
                 OrderUrl = GetSafeHttpUrl(invoice.Metadata.OrderUrl),
@@ -269,6 +276,12 @@ namespace BTCPayServer.Controllers
 
             var payments = ViewPaymentRequestViewModel.PaymentRequestInvoicePayment.GetViewModels(i, _displayFormatter, _transactionLinkProviders, _handlers);
             vm.TaxIncluded = i.Metadata?.TaxIncluded ?? 0.0m;
+            if (i.Metadata?.OrganizationFee is { Amount: > 0 } orgFee)
+            {
+                vm.OrganizationFee = orgFee.Amount;
+                vm.OrganizationFeeSubtotal = orgFee.Subtotal;
+                vm.OrganizationFeeLabel = string.IsNullOrWhiteSpace(orgFee.Label) ? VastMindBranding.FeeLabel : orgFee.Label;
+            }
             vm.PaidAmount = i.PaidAmount.Net;
             vm.IsOverpaid = i.ExceptionStatus == InvoiceExceptionStatus.PaidOver;
             vm.Payments = receipt.ShowPayments is false ? null : payments;
@@ -927,7 +940,7 @@ namespace BTCPayServer.Controllers
                 ShowStoreHeader = storeBlob.ShowStoreHeader,
                 NfcEnabled = storeBlob.NfcEnabled,
                 StoreBranding = await StoreBrandingViewModel.CreateAsync(Request, _uriResolver, storeBlob),
-                HtmlTitle = storeBlob.HtmlTitle ?? "BTCPay Invoice",
+                HtmlTitle = storeBlob.HtmlTitle ?? "VastMind Pay Invoice",
                 CelebratePayment = storeBlob.CelebratePayment,
                 OnChainWithLnInvoiceFallback = storeBlob.OnChainWithLnInvoiceFallback,
                 CryptoImage = Request.GetRelativePathOrAbsolute(GetPaymentMethodImage(paymentMethodId)),
@@ -990,6 +1003,26 @@ namespace BTCPayServer.Controllers
             {
                 model.TaxIncluded.Formatted = _displayFormatter.Currency(t, invoice.Currency, DisplayFormatter.CurrencyFormat.Symbol);
                 model.TaxIncluded.Value = t;
+            }
+            model.Subtotal = new();
+            model.OrganizationFee = new();
+            model.OrganizationFeeLabel = StringLocalizer[VastMindBranding.FeeLabel].Value;
+            if (invoice.Metadata.OrganizationFee is { Amount: > 0 } orgFee)
+            {
+                var feeCurrency = orgFee.Currency ?? invoice.Currency;
+                model.OrganizationFee.Value = orgFee.Amount;
+                model.OrganizationFee.Formatted = _displayFormatter.Currency(orgFee.Amount, feeCurrency, DisplayFormatter.CurrencyFormat.Symbol);
+                model.Subtotal.Value = orgFee.Subtotal;
+                model.Subtotal.Formatted = _displayFormatter.Currency(orgFee.Subtotal, invoice.Currency, DisplayFormatter.CurrencyFormat.Symbol);
+                if (!string.IsNullOrWhiteSpace(orgFee.Label))
+                    model.OrganizationFeeLabel = orgFee.Label;
+                var paymentCurrency = prompt.Currency?.ToUpperInvariant();
+                var invoiceCurrency = invoice.Currency?.ToUpperInvariant();
+                var sameCurrency = paymentCurrency == invoiceCurrency
+                    || (paymentCurrency == "SATS" && invoiceCurrency == "BTC")
+                    || (paymentCurrency == "BTC" && invoiceCurrency == "SATS");
+                if (!sameCurrency && prompt.Rate > 0)
+                    model.OrganizationFeeCrypto = ShowMoney(orgFee.Amount / prompt.Rate);
             }
 
             if (storeBlob.PlaySoundOnPayment)

@@ -34,7 +34,7 @@ public class BaseEntityData
     public string Metadata { get; set; } = "{}";
 
     /// <summary>
-    /// Data that is not user-defined, but can be used and extended internally by BTCPay Server or plugins.
+    /// Data that is not user-defined, but can be used and extended internally by VastMind Pay or plugins.
     /// </summary>
     [Column("additional_data", TypeName = "jsonb")]
     public string AdditionalData { get; set; } = "{}";

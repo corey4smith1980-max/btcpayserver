@@ -21,7 +21,7 @@ public class ServerTransformer(ISettingsAccessor<ServerSettings> serverSettings)
     public void Transform(IEmailTriggerEventTransformer.Context context)
     {
         var serverObj = (JObject)(context.TriggerEvent.Model["Server"] ??= new JObject());
-        serverObj["Name"] = serverSettings.Settings.ServerName ?? "BTCPay Server";
+        serverObj["Name"] = serverSettings.Settings.ServerName ?? "VastMind Pay";
         serverObj["ContactUrl"] =  serverSettings.Settings.ContactUrl;
         serverObj["BaseUrl"] = serverSettings.Settings.BaseUrl;
     }
