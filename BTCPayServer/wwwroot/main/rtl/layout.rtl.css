@@ -411,6 +411,8 @@
 #StoreSelectorHome .main-logo {
     display: inline-block;
     height: 2rem;
+    width: 2rem;
+    object-fit: contain;
 }
 
 @media (max-width: 575px) {
@@ -419,11 +421,8 @@
     }
 
     #StoreSelectorHome .main-logo-btcpay {
-        width: 1.125rem;
-    }
-
-    #StoreSelectorHome .main-logo-btcpay .main-logo-btcpay--large {
-        display: none;
+        width: 2rem;
+        height: 2rem;
     }
 }
 
@@ -433,11 +432,8 @@
     }
 
     #StoreSelectorHome .main-logo-btcpay {
-        width: 9rem;
-    }
-
-    #StoreSelectorHome .main-logo-btcpay .main-logo-btcpay--small {
-        display: none;
+        width: 2rem;
+        height: 2rem;
     }
 }
 
