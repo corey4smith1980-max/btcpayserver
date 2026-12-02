@@ -87,6 +87,9 @@ namespace BTCPayServer.Models.InvoicingModels
 
         public List<DeliveryViewModel> Deliveries { get; set; } = new ();
         public string TaxIncluded { get; set; }
+        public string OrganizationFee { get; set; }
+        public string OrganizationFeeSubtotal { get; set; }
+        public string OrganizationFeeLabel { get; set; }
 
         public string TransactionSpeed { get; set; }
         public string StoreId { get; set; }

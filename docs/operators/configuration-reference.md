@@ -22,7 +22,7 @@ this page.
 | `-? \| -h \| --help` | N/A | N/A | Show help information |
 | `-n \| --network` | `network` | `BTCPAY_NETWORK` | Set the network among (mainnet,testnet,regtest) (default: mainnet) |
 | `--chains \| -c` | `chains` | `BTCPAY_CHAINS` | Chains to support as a comma separated. Default to empty if --nodefaultchain is set (default: btc; available: btc) |
-| `--nodefaultchain \| -nodefaultchain` | `nodefaultchain` | `BTCPAY_NODEFAULTCHAIN` | Allow BTCPay to start without any chain enabled (default: false) |
+| `--nodefaultchain \| -nodefaultchain` | `nodefaultchain` | `BTCPAY_NODEFAULTCHAIN` | Allow VastMind Pay to start without any chain enabled (default: false) |
 | `-c \| --conf` | `conf` | `BTCPAY_CONF` | The configuration file |
 | `-p \| --port` | `port` | `BTCPAY_PORT` | The port on which to listen |
 | `-b \| --bind` | `bind` | `BTCPAY_BIND` | The address on which to bind |
@@ -42,7 +42,7 @@ this page.
 | `--nocsp` | `nocsp` | `BTCPAY_NOCSP` | Disable CSP (default false) |
 | `--disablessrfprotection` | `disablessrfprotection` | `BTCPAY_DISABLESSRFPROTECTION` | Disable outbound HTTP protection against DNS rebinding and private-network access (default: false) |
 | `--ssrfexceptions` | `ssrfexceptions` | `BTCPAY_SSRFEXCEPTIONS` | Comma- or semicolon-separated exact hostnames, IP addresses, and CIDR ranges allowed through SSRF protection, optionally restricted to a port (for example: nas.home.arpa:8080;10.8.0.0/24;[fd00::/8]:443). Exact hostnames trust all resolved addresses (default: empty) |
-| `--rootpath` | `rootpath` | `BTCPAY_ROOTPATH` | The root path in the URL to access BTCPay (default: /) |
+| `--rootpath` | `rootpath` | `BTCPAY_ROOTPATH` | The root path in the URL to access VastMind Pay (default: /) |
 | `--disable-registration` | `disable-registration` | `BTCPAY_DISABLE-REGISTRATION` | Disables new user registrations (default:true) |
 | `--xforwardedproto` | `xforwardedproto` | `BTCPAY_XFORWARDEDPROTO` | If specified, set X-Forwarded-Proto to the specified value, this may be useful if your reverse proxy handle https but is not configured to add X-Forwarded-Proto (example: --xforwardedproto https) |
 
@@ -99,8 +99,8 @@ instance. Not every chain supports every Lightning-specific setting.
 | `--btcexplorerurl` | `btc.explorer.url` | `BTCPAY_BTCEXPLORERURL` | URL of the NBXplorer for BTC (default: http://127.0.0.1:24444/) |
 | `--btcexplorercookiefile` | `btc.explorer.cookiefile` | `BTCPAY_BTCEXPLORERCOOKIEFILE` | Path to the NBXplorer cookie file (default: the network data directory) |
 | `--btclightning` | `btc.lightning` | `BTCPAY_BTCLIGHTNING` | Easy configuration of lightning for the server administrator: Must be a UNIX socket of c-lightning (lightning-rpc) or URL to a charge server (default: empty) |
-| `--btcexternallndgrpc` | `btc.external.lndgrpc` | `BTCPAY_BTCEXTERNALLNDGRPC` | The LND gRPC configuration BTCPay will expose to easily connect to the internal lnd wallet from an external wallet (default: empty) |
-| `--btcexternallndrest` | `btc.external.lndrest` | `BTCPAY_BTCEXTERNALLNDREST` | The LND REST configuration BTCPay will expose to easily connect to the internal lnd wallet from an external wallet (default: empty) |
-| `--btcexternalrtl` | `btc.external.rtl` | `BTCPAY_BTCEXTERNALRTL` | The Ride the Lightning configuration so BTCPay will expose to easily open it in server settings (default: empty) |
+| `--btcexternallndgrpc` | `btc.external.lndgrpc` | `BTCPAY_BTCEXTERNALLNDGRPC` | The LND gRPC configuration VastMind Pay will expose to easily connect to the internal lnd wallet from an external wallet (default: empty) |
+| `--btcexternallndrest` | `btc.external.lndrest` | `BTCPAY_BTCEXTERNALLNDREST` | The LND REST configuration VastMind Pay will expose to easily connect to the internal lnd wallet from an external wallet (default: empty) |
+| `--btcexternalrtl` | `btc.external.rtl` | `BTCPAY_BTCEXTERNALRTL` | The Ride the Lightning configuration so VastMind Pay will expose to easily open it in server settings (default: empty) |
 | `--btcexternalspark` | `btc.external.spark` | `BTCPAY_BTCEXTERNALSPARK` | Show spark information in Server settings / Server. The connection string to spark server (default: empty) |
 | `--btcexternalcharge` | `btc.external.charge` | `BTCPAY_BTCEXTERNALCHARGE` | Show lightning charge information in Server settings/Server. The connection string to charge server (default: empty) |

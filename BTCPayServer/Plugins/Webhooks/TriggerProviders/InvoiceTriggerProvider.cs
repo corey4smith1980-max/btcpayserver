@@ -64,6 +64,11 @@ public class InvoiceTriggerProvider(LinkGenerator linkGenerator, ApplicationDbCo
             ["StoreId"] = invoice.StoreId,
             ["Price"] = invoice.Price,
             ["Currency"] = invoice.Currency,
+            ["Subtotal"] = invoice.Metadata.OrganizationFee?.Subtotal ?? invoice.Price,
+            ["VastMindFee"] = invoice.Metadata.OrganizationFee?.Amount ?? 0m,
+            ["VastMindFeeSentence"] = invoice.Metadata.OrganizationFee is { Amount: > 0 } fee
+                ? $" VastMind fee: {fee.Amount.ToString(CultureInfo.InvariantCulture)} {fee.Currency}."
+                : "",
             ["Status"] = invoice.Status.ToString(),
             ["AdditionalStatus"] = invoice.ExceptionStatus.ToString(),
             ["OrderId"] = invoice.Metadata.OrderId,
@@ -83,8 +88,11 @@ public class InvoiceTriggerProvider(LinkGenerator linkGenerator, ApplicationDbCo
     {
         new("{Invoice.Id}", "The id of the invoice"),
         new("{Invoice.StoreId}", "The id of the store"),
-        new("{Invoice.Price}", "The price of the invoice"),
+        new("{Invoice.Price}", "The price of the invoice, including the VastMind fee"),
         new("{Invoice.Currency}", "The currency of the invoice"),
+        new("{Invoice.Subtotal}", "The invoice amount before the VastMind fee"),
+        new("{Invoice.VastMindFee}", "The VastMind fee added to the invoice, or 0"),
+        new("{Invoice.VastMindFeeSentence}", "A sentence describing the VastMind fee, or empty when no fee was charged"),
         new("{Invoice.Status}", "The current status of the invoice"),
         new("{Invoice.Link}", "The backend link to the invoice"),
         new("{Invoice.AdditionalStatus}", "Additional status information of the invoice"),

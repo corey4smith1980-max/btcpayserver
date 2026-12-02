@@ -24,5 +24,8 @@ namespace BTCPayServer.Models.InvoicingModels
         public List<ViewPaymentRequestViewModel.PaymentRequestInvoicePayment> Payments { get; set; }
         public string RedirectUrl { get; set; }
         public decimal TaxIncluded { get; set; }
+        public decimal OrganizationFee { get; set; }
+        public decimal OrganizationFeeSubtotal { get; set; }
+        public string OrganizationFeeLabel { get; set; }
     }
 }

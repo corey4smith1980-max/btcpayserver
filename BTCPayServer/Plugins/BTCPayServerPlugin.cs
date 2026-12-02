@@ -5,8 +5,8 @@ namespace BTCPayServer.Plugins
     public class BTCPayServerPlugin : BaseBTCPayServerPlugin
     {
         public override string Identifier { get; } = nameof(BTCPayServer);
-        public override string Name { get; } = "BTCPay Server";
-        public override string Description { get; } = "BTCPay Server core system";
+        public override string Name { get; } = "VastMind Pay";
+        public override string Description { get; } = "VastMind Pay core system";
 
     }
 }

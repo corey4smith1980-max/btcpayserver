@@ -741,7 +741,7 @@ namespace BTCPayServer
 
         private static void NormalizeSendable(LNURLPayRequest lnurlRequest)
         {
-            // We don't think BTCPay handle well 0 sats payments, just in case make it minimum one sat.
+            // We don't think VastMind Pay handle well 0 sats payments, just in case make it minimum one sat.
             if (lnurlRequest.MinSendable is null || lnurlRequest.MinSendable < LightMoney.Satoshis(1.0m))
                 lnurlRequest.MinSendable = LightMoney.Satoshis(1.0m);
 

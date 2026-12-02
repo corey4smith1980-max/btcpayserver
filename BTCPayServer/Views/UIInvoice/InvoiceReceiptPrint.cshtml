@@ -17,7 +17,8 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" href="~/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="~/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="~/img/icons/favicon-32.png" asp-append-version="true">
     <meta name="robots" content="noindex">
     <title>@ViewData["Title"]</title>
     @* CSS *@
@@ -205,8 +206,30 @@
                     }
                     else
                     {
+                        @if (Model.OrganizationFee != 0.0m)
+                        {
+                            <tr class="sums-data invoice-receipt__subtotal">
+                                <td class="key text-nowrap text-secondary" text-translate="true">Subtotal</td>
+                                <td class="val text-end">@DisplayFormatter.Currency(Model.OrganizationFeeSubtotal, Model.Currency, DisplayFormatter.CurrencyFormat.Symbol)</td>
+                            </tr>
+                            <tr class="sums-data invoice-receipt__vastmind-fee">
+                                <td class="key text-nowrap text-secondary">@Model.OrganizationFeeLabel</td>
+                                <td class="val text-end">@DisplayFormatter.Currency(Model.OrganizationFee, Model.Currency, DisplayFormatter.CurrencyFormat.Symbol)</td>
+                            </tr>
+                        }
                         <tr class="sums-data">
                             <td class="key text-nowrap text-secondary" text-translate="true">Total</td>
+                            <td class="val text-end fw-semibold">@DisplayFormatter.Currency(Model.InvoiceAmount, Model.Currency, DisplayFormatter.CurrencyFormat.Symbol)</td>
+                        </tr>
+                    }
+                    @if (hasCart && Model.OrganizationFee != 0.0m)
+                    {
+                        <tr class="sums-data invoice-receipt__vastmind-fee">
+                            <td class="key text-nowrap text-secondary">@Model.OrganizationFeeLabel</td>
+                            <td class="val text-end">@DisplayFormatter.Currency(Model.OrganizationFee, Model.Currency, DisplayFormatter.CurrencyFormat.Symbol)</td>
+                        </tr>
+                        <tr class="sums-data">
+                            <td class="key text-nowrap text-secondary" text-translate="true">Amount due</td>
                             <td class="val text-end fw-semibold">@DisplayFormatter.Currency(Model.InvoiceAmount, Model.Currency, DisplayFormatter.CurrencyFormat.Symbol)</td>
                         </tr>
                     }

@@ -41,7 +41,7 @@
 
     <h3 class="settings-section__heading">@StringLocalizer["Restart"]</h3>
     <div class="settings-section">
-        <p>@StringLocalizer["Restart BTCPay Server and related services."]</p>
+        <p>@StringLocalizer["Restart VastMind Pay and related services."]</p>
         <button type="button" class="btn btn-secondary maintenance-commands__action" disabled="@(!CanRun(HostCommands.Restart))" @onclick="() => RunCommand(HostCommands.Restart)">@StringLocalizer["Restart"]</button>
     </div>
 
@@ -53,7 +53,7 @@
 
     <h3 class="settings-section__heading">@StringLocalizer["Update"]</h3>
     <div class="settings-section">
-        <p>@StringLocalizer["Update to the latest version of BTCPay Server."]</p>
+        <p>@StringLocalizer["Update to the latest version of VastMind Pay."]</p>
         <button type="button" class="btn btn-primary maintenance-commands__action" disabled="@(!CanRun(HostCommands.Update))" @onclick="() => RunCommand(HostCommands.Update)">@StringLocalizer["Update"]</button>
     </div>
 
@@ -230,7 +230,7 @@
             await Task.WhenAll(currentAddresses, newAddresses);
             var currentAddressSet = (await currentAddresses).Select(address => address.ToString()).ToHashSet();
             if (!(await newAddresses).Any(address => currentAddressSet.Contains(address.ToString())))
-                throw new InvalidOperationException(StringLocalizer["The domain {0} is not pointing to this BTCPay Server.", domain].Value);
+                throw new InvalidOperationException(StringLocalizer["The domain {0} is not pointing to this VastMind Pay.", domain].Value);
         }
         catch (InvalidOperationException)
         {

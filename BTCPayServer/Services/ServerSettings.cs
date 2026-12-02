@@ -7,7 +7,7 @@ namespace BTCPayServer.Services;
 public class ServerSettings
 {
     [Display(Name = "Server Name")]
-    public string ServerName { get; set; }
+    public string ServerName { get; set; } = VastMindBranding.ProductName;
 
     [Display(Name = "Contact URL")]
     public string ContactUrl { get; set; }

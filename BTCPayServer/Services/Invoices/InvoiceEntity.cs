@@ -158,6 +158,22 @@ namespace BTCPayServer.Services.Invoices
         }
 
         /// <summary>
+        /// VastMind's organization fee, added on top of the original invoice amount.
+        /// The invoice price includes this amount. It is not the blockchain network fee.
+        /// </summary>
+        [JsonIgnore]
+        public OrganizationFeeData OrganizationFee
+        {
+            get
+            {
+                if (AdditionalData == null || !AdditionalData.TryGetValue("organizationFee", out var token) || token is not JObject)
+                    return null;
+                return token.ToObject<OrganizationFeeData>();
+            }
+            set => this.SetAdditionalData("organizationFee", value);
+        }
+
+        /// <summary>
         /// posData is a field that may be treated differently for presentation and in some legacy API
         /// Before, it was a string field which could contain some JSON data inside.
         /// For making it easier to query on the DB, and for logic using PosData in the code, we decided to

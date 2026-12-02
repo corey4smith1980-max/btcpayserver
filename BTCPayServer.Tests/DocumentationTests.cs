@@ -169,7 +169,7 @@ namespace BTCPayServer.Tests
             var help = Regex.Replace(output.ToString(), "\u001b\\[[0-9;]*m", string.Empty);
             if (!help.Contains("Usage: BTCPay [options]"))
             {
-                errors.Add("Could not read BTCPay Server command-line help.");
+                errors.Add("Could not read VastMind Pay command-line help.");
                 return null;
             }
 

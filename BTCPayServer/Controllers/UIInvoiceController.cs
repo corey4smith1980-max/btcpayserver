@@ -1,6 +1,7 @@
 #nullable enable
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading;
@@ -60,6 +61,7 @@ namespace BTCPayServer.Controllers
         private readonly AppService _appService;
         private readonly UriResolver _uriResolver;
         private readonly PermissionService _permissionService;
+        private readonly ISettingsAccessor<PoliciesSettings> _policiesSettings;
         public WebhookSender WebhookNotificationManager { get; }
         public IEnumerable<IGlobalCheckoutModelExtension> GlobalCheckoutModelExtensions { get; }
         public IStringLocalizer StringLocalizer { get; }
@@ -91,7 +93,8 @@ namespace BTCPayServer.Controllers
             IStringLocalizer stringLocalizer,
             ViewLocalizer viewLocalizer,
             PrettyNameProvider prettyName,
-            PermissionService permissionService)
+            PermissionService permissionService,
+            ISettingsAccessor<PoliciesSettings> policiesSettings)
         {
             _displayFormatter = displayFormatter;
             _CurrencyNameTable = currencyNameTable ?? throw new ArgumentNullException(nameof(currencyNameTable));
@@ -119,6 +122,7 @@ namespace BTCPayServer.Controllers
             StringLocalizer = stringLocalizer;
             ViewLocalizer = viewLocalizer;
             _permissionService = permissionService;
+            _policiesSettings = policiesSettings;
         }
 
         internal async Task<InvoiceEntity> CreatePaymentRequestInvoice(Data.PaymentRequestData prData, decimal? amount, decimal amountDue, StoreData storeData, HttpRequest request, CancellationToken cancellationToken)
@@ -227,6 +231,7 @@ namespace BTCPayServer.Controllers
                 taxIncluded = Math.Min(taxIncluded, entity.Price);
                 entity.Metadata.TaxIncluded = taxIncluded;
             }
+            await ApplyOrganizationFee(entity, store, logs, cancellationToken);
             if (entity.Type != InvoiceType.TopUp && entity.Price == 0m && !storeBlob.AllowZeroAmountInvoices)
                 throw new BitpayHttpException(400, "Zero-amount invoice creation is disabled for this store.");
 
@@ -256,7 +261,7 @@ namespace BTCPayServer.Controllers
                     var message = new StringBuilder();
                     if (!store.GetPaymentMethodConfigs(_handlers).Any())
                         message.AppendLine(
-                            "No wallet has been linked to your BTCPay Store. See the following link for more information on how to connect your store and wallet. (https://docs.btcpayserver.org/Users/#set-up-a-wallet)");
+                            "No wallet has been linked to your VastMind Pay Store. See the following link for more information on how to connect your store and wallet. (https://docs.btcpayserver.org/Users/#set-up-a-wallet)");
                     else
                     {
                         message.AppendLine("Error retrieving a matching payment method or rate.");
@@ -290,6 +295,49 @@ namespace BTCPayServer.Controllers
             _ = _InvoiceRepository.AddInvoiceLogs(entity.Id, logs);
             _EventAggregator.Publish(new Events.InvoiceEvent(entity, InvoiceEvent.Created));
             return entity;
+        }
+
+        private async Task ApplyOrganizationFee(InvoiceEntity entity, StoreData store, InvoiceLogs logs, CancellationToken cancellationToken)
+        {
+            if (entity.Type == InvoiceType.TopUp)
+                return;
+            entity.Metadata ??= new InvoiceMetadata();
+            var policies = _policiesSettings.Settings;
+            var invoiceCurrency = entity.Currency;
+            var fixedCurrency = string.IsNullOrWhiteSpace(policies.OrganizationFeeCurrency)
+                ? invoiceCurrency
+                : policies.OrganizationFeeCurrency.Trim().ToUpperInvariant();
+            decimal? rate = null;
+            if (policies.OrganizationFeeFixed > 0m &&
+                !fixedCurrency.Equals(invoiceCurrency, StringComparison.OrdinalIgnoreCase))
+            {
+                var rules = store.GetStoreBlob().GetRateRules(_defaultRules);
+                var rateResult = await _RateProvider.FetchRate(
+                    new CurrencyPair(fixedCurrency, invoiceCurrency), rules, new StoreIdRateContext(store.Id), cancellationToken);
+                if (rateResult.BidAsk is null)
+                    throw new BitpayHttpException(400, $"Could not convert the VastMind fixed fee from {fixedCurrency} to {invoiceCurrency}.");
+                rate = rateResult.BidAsk.Bid;
+            }
+
+            var currencyInfo = _CurrencyNameTable.GetNumberFormatInfo(invoiceCurrency, false);
+            var digits = currencyInfo?.CurrencyDecimalDigits ?? 8;
+            var fee = OrganizationFeeCalculator.TryCalculate(
+                entity.Price,
+                invoiceCurrency,
+                digits,
+                policies.OrganizationFeePercent,
+                policies.OrganizationFeeFixed,
+                fixedCurrency,
+                rate,
+                GreenfieldConstants.MaxAmount);
+            if (fee is null)
+                return;
+
+            entity.Price = fee.Subtotal + fee.Amount;
+            entity.Metadata.OrganizationFee = fee;
+            logs.Write(
+                $"VastMind fee of {fee.Amount.ToString(CultureInfo.InvariantCulture)} {fee.Currency} added (subtotal {fee.Subtotal.ToString(CultureInfo.InvariantCulture)}).",
+                InvoiceEventData.EventSeverity.Info);
         }
 
         private async Task FetchRates(InvoiceCreationContext context, CancellationToken cancellationToken)

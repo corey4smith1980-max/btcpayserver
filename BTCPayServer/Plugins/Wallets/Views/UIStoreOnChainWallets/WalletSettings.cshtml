@@ -209,7 +209,7 @@
             delegate('click', '#RegisterWallet', event => {
                const { store, scheme, url } = event.target.dataset
                const uri = decodeURIComponent(url)
-               navigator.registerProtocolHandler(scheme, uri, `BTCPay Wallet: ${store}`)
+               navigator.registerProtocolHandler(scheme, uri, `VastMind Pay Wallet: ${store}`)
             })
         }
     </script>

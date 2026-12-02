@@ -315,7 +315,7 @@ namespace BTCPayServer
                 return false;
             var isLnd = kv.TryGetValue("type", out var type) &&
                         type is "lnd-rest" or "lnd-grpc";
-            // LND replaces BTCPay's redirect-disabled HttpClient when certificate pinning is used,
+            // LND replaces VastMind Pay's redirect-disabled HttpClient when certificate pinning is used,
             // or when certificate validation is disabled for HTTPS. Keep those paths admin-only.
             if (isLnd && kv.ContainsKey("certthumbprint"))
                 return false;
@@ -425,7 +425,7 @@ namespace BTCPayServer
         }
 
         /// <summary>
-        /// Add a raw SQL migration to run when BTCPay Server starts
+        /// Add a raw SQL migration to run when VastMind Pay starts
         /// </summary>
         /// <param name="services"></param>
         /// <param name="migrationId">A unique id for the migration. Migrations execute in alphabetic order, so we suggest to prefix the date of creation of the migration. (eg. 20260106_cleanupappidentities)</param>

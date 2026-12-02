@@ -6,11 +6,11 @@ namespace BTCPayServer.Services;
 
 public enum ThemeExtension
 {
-    [Display(Name = "Does not extend a BTCPay Server theme, fully custom")]
+    [Display(Name = "Does not extend a VastMind Pay theme, fully custom")]
     Custom,
-    [Display(Name = "Extends the BTCPay Server Light theme")]
+    [Display(Name = "Extends the VastMind Pay Light theme")]
     Light,
-    [Display(Name = "Extends the BTCPay Server Dark theme")]
+    [Display(Name = "Extends the VastMind Pay Dark theme")]
     Dark
 }
 

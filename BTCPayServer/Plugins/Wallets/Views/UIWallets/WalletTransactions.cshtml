@@ -404,12 +404,12 @@
 
 <p class="mt-4 mb-0">
     <span permission="@WalletPolicies.CanManageWalletSettings">
-        @ViewLocalizer["If BTCPay Server shows you an invalid balance, {0}.<br />If some transactions appear in BTCPay Server, but are missing in another wallet, {1}.",
+        @ViewLocalizer["If VastMind Pay shows you an invalid balance, {0}.<br />If some transactions appear in VastMind Pay, but are missing in another wallet, {1}.",
             Html.ActionLink(StringLocalizer["rescan your wallet"], "WalletRescan", "UIWallets", new { walletId = Context.GetRouteValue("walletId") }),
             new HtmlString($"<a href=\"https://docs.btcpayserver.org/FAQ/Wallet/#missing-payments-in-my-software-or-hardware-wallet\" target=\"_blank\" rel=\"noreferrer noopener\">{StringLocalizer["follow these instructions"]}</a>")]
     </span>
     <span not-permission="@WalletPolicies.CanManageWalletSettings">
-        @ViewLocalizer["If some transactions appear in BTCPay Server, but are missing in another wallet, {0}.",
+        @ViewLocalizer["If some transactions appear in VastMind Pay, but are missing in another wallet, {0}.",
             new HtmlString($"<a href=\"https://docs.btcpayserver.org/FAQ/Wallet/#missing-payments-in-my-software-or-hardware-wallet\" target=\"_blank\" rel=\"noreferrer noopener\">{StringLocalizer["follow these instructions"]}</a>")]
     </span>
 </p>

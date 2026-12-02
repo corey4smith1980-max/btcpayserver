@@ -30,8 +30,7 @@
         .account-form h4 {
             margin-bottom: 1.5rem;
         }
-        .main-logo { height: 4.5rem; max-width: 18rem; }
-        .main-logo-btcpay .main-logo-btcpay--large { display: none; }
+        .main-logo { height: 4.5rem; width: 4.5rem; }
     </style>
     @await RenderSectionAsync("PageHeadContent", false)
 }
@@ -47,7 +46,7 @@
             <vc:main-logo />
         </a>
 
-		<h1 data-testid="header" class="h2 mb-3">@ViewLocalizer["Welcome to {0}", string.IsNullOrWhiteSpace(settings.ServerName) ? "BTCPay Server" : settings.ServerName]</h1>
+		<h1 data-testid="header" class="h2 mb-3">@ViewLocalizer["Welcome to {0}", string.IsNullOrWhiteSpace(settings.ServerName) ? VastMindBranding.ProductName : settings.ServerName]</h1>
         @if (ViewBag.ShowLeadText)
         {
             <p class="lead">
@@ -83,12 +82,3 @@
         </script>
     }
 }
-
-<div class="row justify-content-center mt-5">
-    <div class="col">
-        <partial name="_BTCPaySupporters"/>
-    </div>
-</div>
-
-
-

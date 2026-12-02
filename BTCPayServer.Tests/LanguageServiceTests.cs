@@ -411,7 +411,7 @@ namespace BTCPayServer.Tests
             await tester.Logout();
 
             await Expect(tester.Page.Locator("label[for=\"Password\"]")).ToContainTextAsync("Cyphercode");
-            await Expect(tester.Page.GetByTestId("header")).ToContainTextAsync("Yo at BTCPay Server");
+            await Expect(tester.Page.GetByTestId("header")).ToContainTextAsync("Yo at VastMind Pay");
 
             // Create English (Custom)
             await tester.LogIn(tester.CreatedUser);
