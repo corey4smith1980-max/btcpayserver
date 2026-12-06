@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using BTCPayServer.Abstractions.Extensions;
 using BTCPayServer.Abstractions.Models;
 using BTCPayServer.Data;
+using BTCPayServer.Services;
 using BTCPayServer.Models.ManageViewModels;
 using Microsoft.AspNetCore.Mvc;
 
@@ -78,7 +79,7 @@ namespace BTCPayServer.Controllers
         {
             return string.Format(CultureInfo.InvariantCulture,
                 AuthenicatorUriFormat,
-                _urlEncoder.Encode("BTCPayServer"),
+                _urlEncoder.Encode(VastMindBranding.ProductName),
                 _urlEncoder.Encode(email),
                 unformattedKey);
         }

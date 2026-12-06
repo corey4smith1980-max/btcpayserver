@@ -9,7 +9,7 @@ public class MaintenancePlugin : BaseBTCPayServerPlugin
     public const string Area = "Maintenance";
     public override string Identifier => "BTCPayServer.Plugins.Maintenance";
     public override string Name => "Maintenance";
-    public override string Description => "Manage BTCPay Server maintenance actions.";
+    public override string Description => "Manage VastMind Pay maintenance actions.";
 
     public override void Execute(IServiceCollection services)
     {

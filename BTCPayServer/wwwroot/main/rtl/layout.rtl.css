@@ -408,9 +408,50 @@
 }
 
 /* Logo */
-#StoreSelectorHome .main-logo {
+.main-logo-btcpay {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 0.55rem;
+    max-width: 100%;
+    color: inherit;
+    line-height: 1;
+}
+
+.main-logo__image {
+    display: block;
+    height: 6.5rem;
+    width: auto;
+    max-width: calc(100% - 2.75rem);
+    border-radius: 0.85rem;
+}
+
+.main-logo__pay {
+    padding-bottom: 0.45rem;
+    font-size: 1.35rem;
+    font-weight: var(--btcpay-font-weight-bold);
+    letter-spacing: 0.01em;
+    color: inherit;
+}
+
+#StoreSelectorHome .main-logo-custom {
     display: inline-block;
     height: 2rem;
+    width: auto;
+    object-fit: contain;
+}
+
+#StoreSelectorHome .main-logo-btcpay {
+    gap: 0.4rem;
+}
+
+#StoreSelectorHome .main-logo__image {
+    height: 3.25rem;
+    border-radius: 0.45rem;
+}
+
+#StoreSelectorHome .main-logo__pay {
+    padding-bottom: 0.2rem;
+    font-size: 0.95rem;
 }
 
 @media (max-width: 575px) {
@@ -418,26 +459,14 @@
         max-width: 25vw;
     }
 
-    #StoreSelectorHome .main-logo-btcpay {
-        width: 1.125rem;
-    }
-
-    #StoreSelectorHome .main-logo-btcpay .main-logo-btcpay--large {
-        display: none;
+    #StoreSelectorHome .main-logo__image {
+        height: 2.65rem;
     }
 }
 
 @media (min-width: 576px) {
     #StoreSelectorHome .main-logo-custom {
         max-width: 10.5rem;
-    }
-
-    #StoreSelectorHome .main-logo-btcpay {
-        width: 4.625rem;
-    }
-
-    #StoreSelectorHome .main-logo-btcpay .main-logo-btcpay--small {
-        display: none;
     }
 }
 

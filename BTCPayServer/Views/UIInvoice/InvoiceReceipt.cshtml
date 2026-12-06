@@ -83,6 +83,13 @@
                                         <dt class="fs-5 mb-0 text-nowrap fw-semibold">@DisplayFormatter.Currency(Model.TaxIncluded, Model.Currency, DisplayFormatter.CurrencyFormat.Symbol)</dt>
                                     </div>
                                 }
+                                @if (Model.OrganizationFee != 0.0m)
+                                {
+                                    <div class="invoice-receipt__vastmind-fee d-flex flex-column">
+                                        <dd class="text-muted mb-0 fw-semibold">@Model.OrganizationFeeLabel</dd>
+                                        <dt class="fs-5 mb-0 text-nowrap fw-semibold">@DisplayFormatter.Currency(Model.OrganizationFee, Model.Currency, DisplayFormatter.CurrencyFormat.Symbol)</dt>
+                                    </div>
+                                }
                                 <div class="d-flex flex-column">
                                     <dd class="text-muted mb-0 fw-semibold" text-translate="true">Date</dd>
                                     <dt class="fs-5 mb-0 text-nowrap fw-semibold">@Model.Timestamp.ToBrowserDate()</dt>

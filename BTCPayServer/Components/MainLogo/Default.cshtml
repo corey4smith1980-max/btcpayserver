@@ -6,12 +6,12 @@
 @if (Theme.LogoUrl is not null)
 {
 	var logoUrl = await UriResolver.Resolve(this.Context.Request.GetAbsoluteRootUri(), Theme.LogoUrl);
-	<img src="@logoUrl" alt="BTCPay Server" class="main-logo main-logo-custom @Model.CssClass" />
+	<img src="@logoUrl" alt="VastMind Pay" class="main-logo main-logo-custom @Model.CssClass" />
 }
 else
 {
-    <svg xmlns="http://www.w3.org/2000/svg" role="img" alt="BTCPay Server" class="main-logo main-logo-btcpay @Model.CssClass">
-        <use href="~/img/logo.svg#small" class="main-logo-btcpay--small"/>
-        <use href="~/img/logo.svg#large" class="main-logo-btcpay--large"/>
-    </svg>
+    <span class="main-logo main-logo-btcpay @Model.CssClass" role="img" aria-label="VastMind Pay">
+        <img src="~/img/vastmind-wordmark.png" alt="" class="main-logo__image" asp-append-version="true" />
+        <span class="main-logo__pay">Pay</span>
+    </span>
 }

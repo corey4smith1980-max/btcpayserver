@@ -1,6 +1,6 @@
 ﻿@model LightningWalletServices
 @{
-    ViewData.SetLayoutModel(new(nameof(ServerNavPages.Services), StringLocalizer["BTCPay Server Configurator"]));
+    ViewData.SetLayoutModel(new(nameof(ServerNavPages.Services), StringLocalizer["VastMind Pay Configurator"]));
     ViewData.SetBreadcrumbs([new(StringLocalizer["Services"], Action: nameof(BTCPayServer.Controllers.UIServerController.Services))]);
 }
 
@@ -20,7 +20,7 @@
     <div class="col-md-8">
         <div class="settings-section">
         <div class="form-group">
-            <p class="mb-0" text-translate="true">This page exposes information to use the configured BTCPay Server Configurator to modify this setup.</p>
+            <p class="mb-0" text-translate="true">This page exposes information to use the configured VastMind Pay Configurator to modify this setup.</p>
         </div>
 
         <a href="@Model.ServiceLink" target="_blank" class="form-group mb-0" rel="noreferrer noopener">

@@ -290,7 +290,7 @@ public class WebhooksPlugin : BaseBTCPayServerPlugin
                 DefaultEmail = new()
                 {
                     Subject = "Invoice {Invoice.Id} created",
-                    Body = "Invoice {Invoice.Id} (Order Id: {Invoice.OrderId}) created.",
+                    Body = "Invoice {Invoice.Id} (Order Id: {Invoice.OrderId}) created. Amount due: {Invoice.Price} {Invoice.Currency}.{Invoice.VastMindFeeSentence}",
                     CanIncludeCustomerEmail = true
                 },
                 PlaceHolders = invoicePlaceholders
@@ -302,7 +302,7 @@ public class WebhooksPlugin : BaseBTCPayServerPlugin
                 DefaultEmail = new()
                 {
                     Subject = "Invoice {Invoice.Id} received payment",
-                    Body = "Invoice {Invoice.Id} (Order Id: {Invoice.OrderId}) received payment.",
+                    Body = "Invoice {Invoice.Id} (Order Id: {Invoice.OrderId}) received payment. Amount due: {Invoice.Price} {Invoice.Currency}.{Invoice.VastMindFeeSentence}",
                     CanIncludeCustomerEmail = true
                 },
                 PlaceHolders = invoicePlaceholders
@@ -338,7 +338,7 @@ public class WebhooksPlugin : BaseBTCPayServerPlugin
                 DefaultEmail = new()
                 {
                     Subject = "Invoice {Invoice.Id} settled",
-                    Body = "Invoice {Invoice.Id} (Order Id: {Invoice.OrderId}) is settled.",
+                    Body = "Invoice {Invoice.Id} (Order Id: {Invoice.OrderId}) is settled. Amount due: {Invoice.Price} {Invoice.Currency}.{Invoice.VastMindFeeSentence}",
                     CanIncludeCustomerEmail = true
                 },
                 PlaceHolders = invoicePlaceholders

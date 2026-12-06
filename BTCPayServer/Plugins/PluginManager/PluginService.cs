@@ -206,7 +206,7 @@ namespace BTCPayServer.Plugins
                 .ToList();
             if (potentialVersions.Count == 0)
             {
-                throw new InvalidOperationException($"Plugin {pluginIdentifier} not found for this BTCPay Server version.");
+                throw new InvalidOperationException($"Plugin {pluginIdentifier} not found for this VastMind Pay version.");
             }
 
             if (version is not null)
@@ -214,7 +214,7 @@ namespace BTCPayServer.Plugins
                 if (!Version.TryParse(version, out var requestedVersion))
                     throw new InvalidOperationException($"Plugin {pluginIdentifier} version {version} is invalid.");
                 if (!potentialVersions.Contains(requestedVersion))
-                    throw new InvalidOperationException($"Plugin {pluginIdentifier} version {version} is not compatible with this BTCPay Server.");
+                    throw new InvalidOperationException($"Plugin {pluginIdentifier} version {version} is not compatible with this VastMind Pay.");
                 if (condition is not null && !condition.IsFulfilled(requestedVersion))
                     throw new InvalidOperationException($"Plugin {pluginIdentifier} version {version} does not satisfy condition {condition}.");
                 return requestedVersion;

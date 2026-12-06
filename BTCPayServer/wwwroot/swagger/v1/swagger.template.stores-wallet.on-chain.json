@@ -923,7 +923,7 @@
                     "savePrivateKeys": {
                         "type": "boolean",
                         "default": false,
-                        "description": "Whether to store the seed inside BTCPay Server to enable some additional services. IF `false` AND `existingMnemonic` IS NOT SPECIFIED, BE SURE TO SECURELY STORE THE SEED IN THE RESPONSE!"
+                        "description": "Whether to store the seed inside VastMind Pay to enable some additional services. IF `false` AND `existingMnemonic` IS NOT SPECIFIED, BE SURE TO SECURELY STORE THE SEED IN THE RESPONSE!"
                     },
                     "wordList": {
                         "type": "string",

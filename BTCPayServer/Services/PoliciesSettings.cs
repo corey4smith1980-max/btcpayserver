@@ -56,7 +56,7 @@ namespace BTCPayServer.Services
         [Display(Name = "Non-admins can create Cold Wallets for their Store")]
         public bool AllowCreateColdWalletForAll { get; set; }
 
-        [Display(Name = "Check releases on GitHub and notify when new BTCPay Server version is available")]
+        [Display(Name = "Check releases on GitHub and notify when new VastMind Pay version is available")]
         public bool CheckForNewVersions { get; set; }
 
         [Display(Name = "Disable stores from using the server's email settings as backup")]
@@ -104,6 +104,17 @@ namespace BTCPayServer.Services
         [Range(0, int.MaxValue)]
         [Display(Name = "Maximum number of stores non-admins can create")]
         public int? StoreQuota { get; set; }
+
+        [Range(0, 100)]
+        [Display(Name = "VastMind fee percentage")]
+        public decimal OrganizationFeePercent { get; set; }
+
+        [Range(0, 100000000)]
+        [Display(Name = "VastMind fixed fee")]
+        public decimal OrganizationFeeFixed { get; set; }
+
+        [Display(Name = "Fixed fee currency")]
+        public string OrganizationFeeCurrency { get; set; }
 
         [Display(Name = "Register page redirect URL")]
         public string RegisterPageRedirect { get; set; }

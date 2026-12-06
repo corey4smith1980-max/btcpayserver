@@ -18,7 +18,7 @@ namespace BTCPayServer.Data
         public string Title { get; set; }
 
         /// <summary>
-        /// Linking to invoices outside BTCPay Server using & user defined ids
+        /// Linking to invoices outside VastMind Pay using & user defined ids
         /// </summary>
         public string ReferenceId { get; set; }
 

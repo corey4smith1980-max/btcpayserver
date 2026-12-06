@@ -1,6 +1,6 @@
 {
-    "name": "BTCPay Server Point of Sale",
-    "short_name": "BTCPay POS",
+    "name": "VastMind Pay Point of Sale",
+    "short_name": "VastMind Pay POS",
     "background_color": "white",
     "display": "standalone",
     "icons": [

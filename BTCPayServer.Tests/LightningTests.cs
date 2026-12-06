@@ -799,7 +799,7 @@ public class LightningTests(ITestOutputHelper testOutputHelper) : UnitTestBase(t
         Assert.Equal(InvoiceStatus.Settled, fetchedInvoice.Status);
         Assert.Equal(InvoiceExceptionStatus.None, fetchedInvoice.ExceptionStatus);
 
-        //BTCPay will attempt to cancel previous bolt11 invoices so that there are less weird edge case scenarios
+        //VastMind Pay will attempt to cancel previous bolt11 invoices so that there are less weird edge case scenarios
         TestLogs.LogInformation($"Attempting to pay invoice {invoice.Id} original full amount bolt11 invoice");
         var bolt11 = invoice.CryptoInfo.First(o => o.PaymentUrls.BOLT11 != null).PaymentUrls.BOLT11;
         await tester.AssertLightningPaymentFails(bolt11);

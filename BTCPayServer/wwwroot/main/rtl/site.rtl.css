@@ -825,9 +825,13 @@ a.store-powered-by {
     gap: var(--btcpay-space-s);
     transition-duration: unset;
 }
-a.store-powered-by svg {
+a.store-powered-by svg,
+.store-powered-by img,
+.store-footer__logo {
     height: 2rem;
-    width: 4rem;
+    width: 2rem;
+    object-fit: contain;
+    border-radius: 50%;
 }
 .store-footer a:hover,
 a.store-powered-by:hover {

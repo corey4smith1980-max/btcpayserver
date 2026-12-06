@@ -5,7 +5,7 @@ namespace BTCPayServer.Client.Models
     public class ServerInfoData
     {
         /// <summary>
-        /// the BTCPay Server version
+        /// the VastMind Pay version
         /// </summary>
         public string Version { get; set; }
 

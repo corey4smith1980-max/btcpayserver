@@ -162,11 +162,11 @@
 }
 else if (!isReady)
 {
-    <p class="lead text-secondary mt-5" text-translate="true">Export the PSBT for your wallet, sign it, then import the signed PSBT here. Broadcasting through BTCPay requires separate permission.</p>
+    <p class="lead text-secondary mt-5" text-translate="true">Export the PSBT for your wallet, sign it, then import the signed PSBT here. Broadcasting through VastMind Pay requires separate permission.</p>
 }
 
 <div class="accordion" id="PSBTOptions">
-    @* PSBT file/QR/raw is signing material; broadcasting through BTCPay is checked separately. *@
+    @* PSBT file/QR/raw is signing material; broadcasting through VastMind Pay is checked separately. *@
     <div class="accordion-item" permission="@WalletPolicies.CanSignWalletTransactions">
             <h2 class="accordion-header" id="PSBTOptionsExportHeader">
                 <button type="button" class="accordion-button @(needsExport ? "" : "collapsed")" data-bs-toggle="collapse" data-bs-target="#PSBTOptionsExportContent" aria-controls="PSBTOptionsExportContent" aria-expanded="@(needsExport ? "true" : "false")">

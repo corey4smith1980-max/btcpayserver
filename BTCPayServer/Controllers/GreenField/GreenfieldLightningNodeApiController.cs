@@ -404,7 +404,7 @@ namespace BTCPayServer.Controllers.Greenfield
         }
         protected JsonHttpException ErrorCryptoCodeNotFound()
         {
-            return new JsonHttpException(this.CreateAPIError(404, "unknown-cryptocode", "This crypto code isn't set up in this BTCPay Server instance"));
+            return new JsonHttpException(this.CreateAPIError(404, "unknown-cryptocode", "This crypto code isn't set up in this VastMind Pay instance"));
         }
         protected JsonHttpException ErrorShouldBeAdminForInternalNode()
         {

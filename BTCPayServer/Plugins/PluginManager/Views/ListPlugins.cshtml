@@ -13,7 +13,7 @@
 @if (Model.PendingActions.Any())
 {
     <div class="alert alert-info mb-4 d-flex align-items-center justify-content-between">
-        <span text-translate="true">You need to restart BTCPay Server in order to update your active plugins.</span>
+        <span text-translate="true">You need to restart VastMind Pay in order to update your active plugins.</span>
         <form method="post" asp-area="@MaintenancePlugin.Area" asp-controller="UIMaintenance" asp-action="Maintenance" class="mt-2">
             <button type="submit" name="command" value="soft-restart" class="btn btn-info" text-translate="true">Restart now</button>
         </form>
@@ -23,7 +23,7 @@
 @if (Model.DisabledPlugins.Any())
 {
     <div class="alert alert-danger mb-4 d-flex align-items-center justify-content-between">
-        <span text-translate="true">Some plugins were disabled due to fatal errors. They may be incompatible with this version of BTCPay Server.</span>
+        <span text-translate="true">Some plugins were disabled due to fatal errors. They may be incompatible with this version of VastMind Pay.</span>
         <form method="post" asp-action="UnInstallAllDisabledPlugin" class="mt-2">
             <button type="submit" class="btn btn-danger" text-translate="true">Uninstall all disabled plugins</button>
         </form>
@@ -81,7 +81,7 @@
                                 <dd class="col-sm-8">@failure.Timestamp.ToString("u")</dd>
                                 <dt class="col-sm-4" text-translate="true">Plugin</dt>
                                 <dd class="col-sm-8">@failure.PluginIdentifier @(failure.PluginVersion is null ? null : $"({failure.PluginVersion})")</dd>
-                                <dt class="col-sm-4" text-translate="true">BTCPay Server version</dt>
+                                <dt class="col-sm-4" text-translate="true">VastMind Pay version</dt>
                                 <dd class="col-sm-8">@failure.BTCPayVersion</dd>
                                 <dt class="col-sm-4" text-translate="true">Failure phase</dt>
                                 <dd class="col-sm-8">

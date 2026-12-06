@@ -291,6 +291,17 @@
                     <th text-translate="true">Transaction Speed</th>
                     <td>@Model.TransactionSpeed</td>
                 </tr>
+                @if (!string.IsNullOrEmpty(Model.OrganizationFee))
+                {
+                    <tr class="invoice-details__subtotal">
+                        <th text-translate="true">Subtotal</th>
+                        <td><span data-sensitive>@Model.OrganizationFeeSubtotal</span></td>
+                    </tr>
+                    <tr class="invoice-details__vastmind-fee">
+                        <th>@Model.OrganizationFeeLabel</th>
+                        <td><span data-sensitive>@Model.OrganizationFee</span></td>
+                    </tr>
+                }
                 <tr>
                     <th text-translate="true">Total Amount Due</th>
                     <td><span data-sensitive>@Model.Fiat</span></td>
