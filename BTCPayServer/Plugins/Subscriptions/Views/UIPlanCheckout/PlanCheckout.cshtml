@@ -60,6 +60,10 @@
             object-fit: contain;
         }
 
+        .company-logo img.vastmind-coin {
+            border-radius: 50%;
+        }
+
 
         .subscription-title {
             font-weight: 600;
@@ -163,7 +167,7 @@
                             <div class="company-logo me-3">
                                 @if (Model.StoreBranding.LogoUrl is null)
                                 {
-                                    <img src="~/img/vastmind-coin.png" alt="@Model.StoreName" asp-append-version="true" />
+                                    <img src="~/img/vastmind-coin.png" alt="@Model.StoreName" class="vastmind-coin" asp-append-version="true" />
                                 }
                                 else
                                 {

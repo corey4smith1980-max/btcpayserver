@@ -831,6 +831,7 @@ a.store-powered-by svg,
     height: 2rem;
     width: 2rem;
     object-fit: contain;
+    border-radius: 50%;
 }
 .store-footer a:hover,
 a.store-powered-by:hover {
